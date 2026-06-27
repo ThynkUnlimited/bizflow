@@ -1,45 +1,75 @@
+import StatCard from "../components/StatCard";
+import { useCompany } from "../context/CompanyContext";
+
 function Dashboard() {
+  const { activeCompany } = useCompany();
 
   return (
-
     <div>
 
-      <h1 className="text-3xl font-bold">
+      <div className="mb-8">
 
-        Dashboard
+        <h1 className="text-3xl font-bold">
 
-      </h1>
+          Dashboard
 
-      <div className="grid grid-cols-4 gap-5 mt-8">
+        </h1>
 
-        <div className="bg-white p-5 rounded-xl shadow">
+        <p className="text-gray-500">
 
-          Revenue
+          {activeCompany
+            ? activeCompany.company_name
+            : "No Company Selected"}
 
-        </div>
+        </p>
 
-        <div className="bg-white p-5 rounded-xl shadow">
+      </div>
 
-          Expenses
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        </div>
+        <StatCard
+          title="Sales Today"
+          value="KES 0"
+        />
 
-        <div className="bg-white p-5 rounded-xl shadow">
+        <StatCard
+          title="Cash Balance"
+          value="KES 0"
+        />
 
-          Profit
+        <StatCard
+          title="Net Profit"
+          value="KES 0"
+        />
 
-        </div>
+        <StatCard
+          title="Inventory Value"
+          value="KES 0"
+        />
 
-        <div className="bg-white p-5 rounded-xl shadow">
+        <StatCard
+          title="Accounts Receivable"
+          value="KES 0"
+        />
 
-          Cash Position
+        <StatCard
+          title="Accounts Payable"
+          value="KES 0"
+        />
 
-        </div>
+        <StatCard
+          title="Customers"
+          value="0"
+        />
+
+        <StatCard
+          title="Products"
+          value="0"
+        />
 
       </div>
 
     </div>
-
   );
 }
 
